@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import sol1 from '../assets/sol1.png';
 import sol2 from '../assets/sol2.png';
@@ -37,13 +37,36 @@ const solutions = [
 ];
 
 const WhatWeDo = () => {
-  const [activeCard, setActiveCard] = useState(null);
+  const [activeCards, setActiveCards] = useState([]);
+  const cardRefs = useRef([]);
+
+  useEffect(() => {
+    // Intersection Observer for mobile view
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const index = Number(entry.target.dataset.index);
+          if (entry.isIntersecting) {
+            setActiveCards((prev) => [...prev, index]);
+          }
+        });
+      },
+      { threshold: 0.5 } // show when 50% visible
+    );
+
+    cardRefs.current.forEach((ref) => {
+      if (ref) observer.observe(ref);
+    });
+
+    return () => {
+      cardRefs.current.forEach((ref) => {
+        if (ref) observer.unobserve(ref);
+      });
+    };
+  }, []);
 
   return (
-    <section
-      className="bg-black py-20 px-6 sm:px-10 lg:px-40"
-      id="solutions"
-    >
+    <section className="bg-black py-20 px-6 sm:px-10 lg:px-40" id="solutions">
       {/* Header */}
       <div className="max-w-[1400px] mx-auto text-center mb-16">
         <h1 className="text-[36px] sm:text-[48px] lg:text-[64px] font-extrabold text-[#E0E0E0] mb-4">
@@ -58,11 +81,13 @@ const WhatWeDo = () => {
       {/* Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-[1400px] mx-auto">
         {solutions.map((solution, index) => {
-          const isActive = activeCard === index;
+          const isActive = activeCards.includes(index);
 
           return (
             <div
               key={index}
+              data-index={index}
+              ref={(el) => (cardRefs.current[index] = el)}
               className="
                 w-full max-w-[450px] mx-auto
                 min-h-[480px] sm:min-h-[520px]
@@ -74,11 +99,6 @@ const WhatWeDo = () => {
               style={{
                 backgroundColor: isActive ? solution.hoverBg : '#ffffff',
               }}
-              onMouseEnter={() => setActiveCard(index)}
-              onMouseLeave={() => setActiveCard(null)}
-              onClick={() =>
-                setActiveCard(isActive ? null : index)
-              }
             >
               {/* Text */}
               <div className="relative z-10">
@@ -111,9 +131,7 @@ const WhatWeDo = () => {
               {/* Image reveal */}
               <div
                 className={`absolute left-8 right-8 bottom-0 h-[260px] sm:h-[300px] rounded-2xl overflow-hidden transition-all duration-500 ${
-                  isActive
-                    ? 'translate-y-0 opacity-100'
-                    : 'translate-y-full opacity-0'
+                  isActive ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
                 }`}
               >
                 <img
