@@ -4,39 +4,58 @@ import logo from '../assets/logo.svg';
 
 const Footer = () => {
   return (
-    <footer className="bg-black text-white px-40 py-16">
-      <div className="max-w-[1400px] mx-auto px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-16 mb-12">
-          <div className="flex items-center">
-            <img src={logo} alt="The Vending Depot" className="h-12 brightness-0 invert" />
+    <footer className="bg-black text-white py-16 px-6 sm:px-10 lg:px-40">
+      <div className="max-w-[1400px] mx-auto">
+        {/* Top */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16 mb-12">
+          {/* Logo */}
+          <div className="flex justify-center md:justify-start">
+            <img
+              src={logo}
+              alt="The Vending Depot"
+              className="h-10 sm:h-12 brightness-0 invert"
+            />
           </div>
 
-          <div className="flex flex-col gap-4">
-            <h4 className="text-xl font-semibold mb-2">Contact</h4>
-            <a href="mailto:hello@thevendingdepot.co" className="text-gray-400 hover:text-white transition-colors">
+          {/* Contact */}
+          <div className="flex flex-col items-center md:items-start gap-4 text-center md:text-left">
+            <h4 className="text-lg sm:text-xl font-semibold mb-2">
+              Contact
+            </h4>
+
+            <a
+              href="mailto:hello@thevendingdepot.co"
+              className="text-gray-400 hover:text-white transition-colors"
+            >
               hello@thevendingdepot.co
             </a>
-            <a href="tel:+1234567890" className="text-gray-400 hover:text-white transition-colors">
+
+            <a
+              href="tel:+1234567890"
+              className="text-gray-400 hover:text-white transition-colors"
+            >
               +1 (234) 567-890
             </a>
           </div>
 
-          <div className="flex flex-col gap-6">
+          {/* Social + Address */}
+          <div className="flex flex-col items-center md:items-start gap-6 text-center md:text-left">
             <div className="flex gap-4">
-              <a href="#" className="w-11 h-11 rounded-full bg-[#222] flex items-center justify-center hover:bg-[#3A4DE1] hover:-translate-y-1 transition-all">
-                <Facebook size={24} />
-              </a>
-              <a href="#" className="w-11 h-11 rounded-full bg-[#222] flex items-center justify-center hover:bg-[#3A4DE1] hover:-translate-y-1 transition-all">
-                <Twitter size={24} />
-              </a>
-              <a href="#" className="w-11 h-11 rounded-full bg-[#222] flex items-center justify-center hover:bg-[#3A4DE1] hover:-translate-y-1 transition-all">
-                <Instagram size={24} />
-              </a>
-              <a href="#" className="w-11 h-11 rounded-full bg-[#222] flex items-center justify-center hover:bg-[#3A4DE1] hover:-translate-y-1 transition-all">
-                <Linkedin size={24} />
-              </a>
+              {[Facebook, Twitter, Instagram, Linkedin].map(
+                (Icon, i) => (
+                  <a
+                    key={i}
+                    href="#"
+                    className="w-11 h-11 rounded-full bg-[#222] flex items-center justify-center
+                               hover:bg-[#3A4DE1] hover:-translate-y-1 transition-all"
+                  >
+                    <Icon size={22} />
+                  </a>
+                )
+              )}
             </div>
-            <p className="text-gray-400 leading-relaxed">
+
+            <p className="text-gray-400 leading-relaxed text-sm sm:text-base">
               123 Business Park Drive<br />
               Suite 456<br />
               Los Angeles, CA 90001
@@ -44,8 +63,11 @@ const Footer = () => {
           </div>
         </div>
 
+        {/* Bottom */}
         <div className="border-t border-gray-800 pt-8 text-center">
-          <p className="text-gray-500 text-sm">&copy; 2026 The Vending Depot. All rights reserved.</p>
+          <p className="text-gray-500 text-sm">
+            &copy; 2026 The Vending Depot. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

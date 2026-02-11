@@ -5,7 +5,6 @@ import sol2 from '../assets/sol2.png';
 import sol3 from '../assets/sol3.png';
 import sol4 from '../assets/sol4.png';
 
-
 const solutions = [
   {
     title: 'Vending machines for sale',
@@ -37,79 +36,95 @@ const solutions = [
   },
 ];
 
-
 const WhatWeDo = () => {
-  const [hoveredCard, setHoveredCard] = useState(null);
+  const [activeCard, setActiveCard] = useState(null);
 
   return (
-    <section className="bg-black px-40 py-32" id="solutions">
-      <div className="max-w-[1400px] justify-items-center mx-auto px-8">
-        <div className="max-w-[1400px] mx-auto px-8 flex flex-col items-center text-center">
-            <h1 className="text-[64px] font-extrabold text-[#E0E0E0] inline-block px-4 py-2 rounded-xl mb-2">
-                What We Do
-            </h1>
+    <section
+      className="bg-black py-20 px-6 sm:px-10 lg:px-40"
+      id="solutions"
+    >
+      {/* Header */}
+      <div className="max-w-[1400px] mx-auto text-center mb-16">
+        <h1 className="text-[36px] sm:text-[48px] lg:text-[64px] font-extrabold text-[#E0E0E0] mb-4">
+          What We Do
+        </h1>
 
-            <p className="text-[20px] font-medium text-[#E0E0E0] mb-16 max-w-full">
-                The Vending Depot provides automated self service products for individuals and businesses.
-            </p>
-         </div>
+        <p className="text-[16px] sm:text-[18px] lg:text-[20px] font-medium text-[#E0E0E0] max-w-[900px] mx-auto">
+          The Vending Depot provides automated self service products for individuals and businesses.
+        </p>
+      </div>
 
-        
-     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 justify-items-center">
-          {solutions.map((solution, index) => (
+      {/* Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-[1400px] mx-auto">
+        {solutions.map((solution, index) => {
+          const isActive = activeCard === index;
+
+          return (
             <div
-                key={index}
-                className="w-[450px] h-[550px] p-12 rounded-3xl relative overflow-hidden transition-all duration-500 cursor-pointer"
-                style={{
-                    backgroundColor:
-                    hoveredCard === index ? solution.hoverBg : '#ffffff',
-                }}
-                onMouseEnter={() => setHoveredCard(index)}
-                onMouseLeave={() => setHoveredCard(null)}
-           >
-
+              key={index}
+              className="
+                w-full max-w-[450px] mx-auto
+                min-h-[480px] sm:min-h-[520px]
+                p-8 sm:p-10 lg:p-12
+                rounded-3xl relative overflow-hidden
+                transition-all duration-500
+                cursor-pointer
+              "
+              style={{
+                backgroundColor: isActive ? solution.hoverBg : '#ffffff',
+              }}
+              onMouseEnter={() => setActiveCard(index)}
+              onMouseLeave={() => setActiveCard(null)}
+              onClick={() =>
+                setActiveCard(isActive ? null : index)
+              }
+            >
+              {/* Text */}
               <div className="relative z-10">
                 <h3
-                    className={`text-[26px] font-semibold mb-6 transition-colors duration-300 ${
-                        hoveredCard === index ? 'text-white' : 'text-[#111111]'
-                    }`}
-                    >
-                    {solution.title}
-                    </h3>
+                  className={`text-[22px] sm:text-[24px] lg:text-[26px] font-semibold mb-4 transition-colors ${
+                    isActive ? 'text-white' : 'text-[#111111]'
+                  }`}
+                >
+                  {solution.title}
+                </h3>
 
-                    <p
-                    className={`text-[20px] font-medium leading-relaxed transition-colors duration-300 ${
-                        hoveredCard === index ? 'text-gray-300' : 'text-gray-600'
-                    }`}
-                    >
-                    {solution.description}
-                    </p>
+                <p
+                  className={`text-[16px] sm:text-[18px] lg:text-[20px] font-medium leading-relaxed transition-colors ${
+                    isActive ? 'text-gray-300' : 'text-gray-600'
+                  }`}
+                >
+                  {solution.description}
+                </p>
+              </div>
 
-              </div>
-              
-              <div className={`absolute bottom-12 right-12 transition-all duration-400 ${hoveredCard === index ? 'translate-x-24 opacity-0' : 'translate-x-0 opacity-100'}`}>
-                <ArrowRight size={32} className="text-[#111111]" />
-              </div>
-              
+              {/* Arrow (desktop only) */}
               <div
-                className={`absolute left-12 right-12 bottom-0 h-[350px] rounded-2xl overflow-hidden transition-all duration-500 ${
-                    hoveredCard === index
+                className={`hidden md:block absolute bottom-10 right-10 transition-all ${
+                  isActive ? 'translate-x-24 opacity-0' : 'opacity-100'
+                }`}
+              >
+                <ArrowRight size={28} className="text-[#111111]" />
+              </div>
+
+              {/* Image reveal */}
+              <div
+                className={`absolute left-8 right-8 bottom-0 h-[260px] sm:h-[300px] rounded-2xl overflow-hidden transition-all duration-500 ${
+                  isActive
                     ? 'translate-y-0 opacity-100'
                     : 'translate-y-full opacity-0'
                 }`}
-                >
-
+              >
                 <img
-                    src={solution.hoverImage}
-                    alt={solution.title}
-                    className="h-full object-cover object-bottom"
-                    />
-
-                </div>
-
+                  src={solution.hoverImage}
+                  alt={solution.title}
+                  className="h-full w-full object-cover object-bottom"
+                />
+              </div>
             </div>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </section>
   );
